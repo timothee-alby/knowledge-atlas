@@ -1,0 +1,10 @@
+# External shared-bundle roots, for repos that support the 'shared' mode.
+# Columns: <org>	<bundle-path>	<note>
+#   <org>         = first path segment below the source root (matched against the repo path)
+#   <bundle-path> = bundle repo path relative to the source root
+# The OKF bundle is <bundle-path>/.okf, and a repo's concepts mirror its subpath
+# below the org, e.g. acme/mobile -> <bundle-path>/.okf/mobile.
+# Each bundle is its own separate git repo.
+# A repo with 'shared' mode whose org has no line here -> the resolver flags it.
+# Example (remove the leading "# " to use it):
+# acme	acme-kat

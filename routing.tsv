@@ -1,0 +1,17 @@
+# Per-repo storage routing for the Knowledge Atlas bridge.
+# Columns: <repo-path>	<modes>	<note>
+#   <repo-path> = repo path relative to the source root (KAT_SRC_ROOT, default ~/dev)
+# <modes> is a comma-separated list of the storage modes the repo supports.
+#   repo    = concepts live in the repo's own .okf/ (shared with coworkers via the repo git)
+#   shared  = concepts live in a separate external git bundle, shared with coworkers but
+#             kept out of the org's code repos. The bundle root of each org is in
+#             shared.tsv. A repo's concepts mirror its subpath below the org.
+#   private = concepts live in the kat overlay .okf/<repo-path> (never shared)
+#   ignore  = keep no knowledge for this repo
+# One mode  -> that mode is the default, no per-fact decision.
+# >1 mode   -> decide each fact by audience. Ask if unclear.
+# Unknown repo -> ask once, then add a line here. When forced to guess: private.
+# Examples (remove the leading "# " to use one):
+# acme/webapp	private,shared
+# acme/api	repo,private
+# oss/tool	repo
