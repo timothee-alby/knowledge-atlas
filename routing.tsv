@@ -1,7 +1,10 @@
 # Per-repo storage routing for the Knowledge Atlas bridge.
-# Columns: <repo-path>	<modes>	<note>
+# Columns: <repo-path>	<modes>	<shared-dir>	<note>
 #   <repo-path> = repo path relative to the source root (KAT_SRC_ROOT, default ~/dev)
 # <modes> is a comma-separated list of the storage modes the repo supports.
+# <shared-dir> is optional and used only with 'shared': the repo's folder in the shared
+#   bundle, if coworkers name it differently from the repo's subpath below the org
+#   (for example after the remote repo name). Leave it empty to mirror the subpath.
 #   repo    = concepts live in the repo's own .okf/ (shared with coworkers via the repo git)
 #   shared  = concepts live in a separate external git bundle, shared with coworkers but
 #             kept out of the org's code repos. The bundle root of each org is in
@@ -13,5 +16,6 @@
 # Unknown repo -> ask once, then add a line here. When forced to guess: private.
 # Examples (remove the leading "# " to use one):
 # acme/webapp	private,shared
+# acme/mobile	private,shared	acme-mobile-app
 # acme/api	repo,private
 # oss/tool	repo

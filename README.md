@@ -41,7 +41,10 @@ For each fact, kat asks one question: **where must it live?** The answer is a
 
 For the `shared` mode, [`shared.tsv`](shared.tsv) gives the external bundle of each
 org (`<org>` → `<bundle-path>`). The concepts of a repo mirror its subpath below the
-org. For example, `acme/mobile` maps to `~/dev/acme-kat/.okf/mobile`.
+org. For example, `acme/mobile` maps to `~/dev/acme-kat/.okf/mobile`. If coworkers
+use another folder name, put it in the optional third column of `routing.tsv`. For
+example, with `acme-mobile-app` in that column, `acme/mobile` maps to
+`~/dev/acme-kat/.okf/acme-mobile-app`.
 
 Concepts for coworkers that span several repos of the org go at the root of the
 external bundle. A bundle repo can also hold other work, for example a plugin

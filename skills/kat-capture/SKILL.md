@@ -23,15 +23,18 @@ Read the `modes` line and the three bundle paths in the output. If the output ha
 - If the repo has more than one mode, pick the mode by audience:
   - `repo`: coworkers see it in the code repo. Write to the repo's own `.okf/`.
   - `shared`: coworkers see it, but it stays out of the org's code repos. Write to
-    the external bundle. Its root is in `~/dev/kat/shared.tsv`. Mirror the repo
-    subpath below the org, for example `acme/api` → `acme-kat/.okf/api`.
+    the `shared (external)` path from the output. It uses the org root from
+    `~/dev/kat/shared.tsv` and the optional folder name in column 3 of
+    `routing.tsv`.
   - `private`: nobody else sees it. Write to the kat overlay
     `~/dev/kat/.okf/<repo-path>`.
 
   If the audience is not clear, ask the user.
 - If the mode is `ignore`, do not capture. Stop.
 - If `routing.tsv` has no line for the repo, ask the user which modes apply. Add the
-  line (`<repo-path>\t<modes>`), then capture. If you must guess, use `private`.
+  line (`<repo-path>\t<modes>`), then capture. If you must guess, use `private`. If
+  the shared bundle already has a folder for this repo under another name, add that
+  name as a third column (`<repo-path>\t<modes>\t<shared-dir>`).
 
 Org-level facts (relationship, rates, stakeholders) are always private. Write them to
 `~/dev/kat/.okf/<org>/`. Write facts that apply to all orgs to `~/dev/kat/.okf/core/`.

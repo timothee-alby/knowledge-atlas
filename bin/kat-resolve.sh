@@ -52,11 +52,13 @@ case "$route_root" in
 
     # modes list from routing.tsv
     m=""
+    shared_dir=""
     if [ -f "$HUB/routing.tsv" ]; then
       line="$(awk -F'\t' -v r="$rel" '!/^#/ && $1==r {print; exit}' "$HUB/routing.tsv" || true)"
       if [ -n "$line" ]; then
         m="$(printf '%s' "$line" | cut -f2)"
-        note="$(printf '%s' "$line" | cut -f3-)"
+        shared_dir="$(printf '%s' "$line" | cut -f3)"
+        note="$(printf '%s' "$line" | cut -f4-)"
         [ -n "$note" ] && modes="$m  — $note" || modes="$m"
       fi
     fi
@@ -66,6 +68,7 @@ case "$route_root" in
     if [ "$has_shared" = 1 ]; then
       org="${rel%%/*}"
       [ "$rel" = "$org" ] && sub="" || sub="/${rel#*/}"
+      [ -n "$shared_dir" ] && sub="/$shared_dir"
       base=""
       [ -f "$HUB/shared.tsv" ] && base="$(awk -F'\t' -v o="$org" '!/^#/ && $1==o {print $2; exit}' "$HUB/shared.tsv" || true)"
       if [ -n "$base" ]; then
