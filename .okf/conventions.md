@@ -3,7 +3,9 @@ type: reference
 title: kat conventions
 description: Structure, storage modes and concept types for the Knowledge Atlas.
 tags: [meta, conventions]
-timestamp: 2026-12-08
+generated:
+  by: claude-code/claude-opus-5-5
+  at: "2026-12-14T11:31:53Z"
 ---
 
 # Conventions
@@ -11,7 +13,8 @@ timestamp: 2026-12-08
 ## Structure
 
 This bundle mirrors the source root (`~/dev` by default). Each org folder is a node,
-and each repo maps to `<org>/<repo>/`.
+and each repo maps to `<org>/<repo>/`. A repo with a private-dir in column 5 of
+`routing.tsv` maps to that folder instead, for example `research/<project>/`.
 
 ```text
 .okf/

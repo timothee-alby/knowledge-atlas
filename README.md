@@ -11,6 +11,7 @@ both read them. kat's own bundle is in [`.okf/`](.okf/index.md).
 | Term            | Meaning                                                                 |
 | --------------- | ----------------------------------------------------------------------- |
 | source root     | The folder that holds all your code. The default is `~/dev`.            |
+| kat home        | Your copy of this repo. The default is `~/dev/kat`.                     |
 | org             | A folder directly below the source root. It groups repos.               |
 | repo path       | The path of a repo below the source root, for example `acme/webapp`.    |
 | bundle          | A `.okf/` folder of markdown files with YAML frontmatter.               |
@@ -19,7 +20,7 @@ both read them. kat's own bundle is in [`.okf/`](.okf/index.md).
 | external bundle | A bundle in its own git repo, outside the code repos.                   |
 
 An org can be a client, an employer or an open-source project. To use a different
-source root, set `KAT_SRC_ROOT`.
+source root, set `KAT_SRC_ROOT`. To keep kat somewhere else, set `KAT_HOME`.
 
 ## What goes where
 
@@ -46,6 +47,13 @@ use another folder name, put it in the optional third column of `routing.tsv`. F
 example, with `acme-mobile-app` in that column, `acme/mobile` maps to
 `~/dev/acme-kat/.okf/acme-mobile-app`.
 
+For the `private` mode, the overlay mirrors the repo path by default. To group your
+private knowledge another way, for example by kind of work, put a folder in the
+optional fifth column of `routing.tsv`. It is relative to kat's `.okf/`. For example,
+with `research/paper` in that column, `acme/paper-analysis` maps to
+`~/dev/kat/.okf/research/paper`. Several repos can share one folder. Column 4 is a
+free-text note that the resolver shows next to the modes.
+
 Concepts for coworkers that span several repos of the org go at the root of the
 external bundle. A bundle repo can also hold other work, for example a plugin
 marketplace. The kat-capture skill commits only `.okf` files, and only on the default
@@ -57,7 +65,7 @@ over-sharing.
 
 ## Layout
 
-kat's bundle mirrors the source root:
+By default, kat's bundle mirrors the source root:
 
 ```text
 .okf/
@@ -96,8 +104,15 @@ The `worktree of:` line names the main checkout.
 ## Setup
 
 These steps use the default paths. The source root is `~/dev` and kat is at
-`~/dev/kat`. If your paths are different, change them in each step, in the skills and
-in the CLAUDE.md section. Also export `KAT_SRC_ROOT` in your shell profile.
+`~/dev/kat`. The skills, the CLAUDE.md section and the hook read two variables
+instead of fixed paths, so a different layout needs no edits to them:
+
+- `KAT_SRC_ROOT`: the source root (default `~/dev`).
+- `KAT_HOME`: your kat repo (default `~/dev/kat`).
+
+If your paths are different, change them in the commands below. Then export both
+variables in your shell profile, and add them to the `env` object of
+`~/.claude/settings.json` so the hook and Claude Code see them however it starts.
 
 ### 1. Make your own copy
 
@@ -112,12 +127,13 @@ git -C ~/dev/kat push -u origin main
 
 ### 2. Install the OKF plugin
 
-The kat skills use the `okf` and `okf:validate` skills from the `okf` plugin. In
+The kat skills use the `okf-skills:okf` and `okf-skills:validate` skills from the
+`okf-skills` plugin. In
 Claude Code, run these commands:
 
 ```text
-/plugin marketplace add scaccogatto/okf-skills
-/plugin install okf@scaccogatto
+/plugin marketplace add ekar-is/okf-skills
+/plugin install okf-skills@ekar-is
 ```
 
 ### 3. Add the CLAUDE.md section
@@ -149,7 +165,7 @@ this into the `hooks` object of `~/.claude/settings.json`:
       "hooks": [
         {
           "type": "command",
-          "command": "/bin/sh -c 'case \"$PWD\" in \"$HOME\"/dev/kat|\"$HOME\"/dev/kat/*) : ;; \"$HOME\"/dev/*) \"$HOME/dev/kat/bin/kat-resolve.sh\" ;; esac; exit 0'",
+          "command": "/bin/sh -c 'H=\"${KAT_HOME:-$HOME/dev/kat}\"; S=\"${KAT_SRC_ROOT:-$HOME/dev}\"; case \"$PWD\" in \"$H\"|\"$H\"/*) : ;; \"$S\"/*) \"$H/bin/kat-resolve.sh\" ;; esac; exit 0'",
           "timeout": 10
         }
       ]
@@ -158,7 +174,7 @@ this into the `hooks` object of `~/.claude/settings.json`:
 }
 ```
 
-If the start directory is below `~/dev/` and is not kat, the hook runs
+If the start directory is below the source root and is not kat, the hook runs
 `kat-resolve.sh`. Claude Code adds the output of the hook to the context.
 
 **Limits:** the hook runs only at session start, for the start directory. If you move

@@ -6,13 +6,16 @@ description: Search and read the Knowledge Atlas (kat) OKF bundles that apply to
 # kat recall: read the OKF bundles that apply
 
 Knowledge for a repo can live in up to three OKF bundles. The org overlay and the core
-folder can also apply (see `~/dev/kat/README.md`). Find the bundles that apply, then
+folder can also apply (see `$KAT_HOME/README.md`). Find the bundles that apply, then
 read them. Prefer captured knowledge over training data.
+
+Paths below use `$KAT_HOME`, the kat repo (default `~/dev/kat`), and `$KAT_SRC_ROOT`,
+the source root (default `~/dev`). If a variable is not set, use its default.
 
 ## 1. Find the bundles
 
 ```bash
-~/dev/kat/bin/kat-resolve.sh [dir]     # dir defaults to $PWD
+"${KAT_HOME:-$HOME/dev/kat}/bin/kat-resolve.sh" [dir]     # dir defaults to $PWD
 ```
 
 The output gives these lines for the repo:
@@ -20,15 +23,16 @@ The output gives these lines for the repo:
 - `repo (in-repo)`: the repo's own `.okf/`.
 - `shared (external)`: the external bundle for coworkers. It applies only to repos
   with the `shared` mode.
-- `private (kat)`: the kat overlay `~/dev/kat/.okf/<repo-path>`.
-- `modes`: the modes from `~/dev/kat/routing.tsv`.
+- `private (kat)`: the repo's folder in the kat overlay. It is column 5 of
+  `routing.tsv` (private-dir) if set, else `$KAT_HOME/.okf/<repo-path>`.
+- `modes`: the modes from `$KAT_HOME/routing.tsv`.
 - `worktree of`: the main checkout. This line is there only in a linked worktree.
   Routing then uses the main checkout.
 
 If they are relevant, also read these folders:
 
-- the org overlay `~/dev/kat/.okf/<org>/`
-- the core folder `~/dev/kat/.okf/core/`
+- the org overlay `$KAT_HOME/.okf/<org>/`
+- the core folder `$KAT_HOME/.okf/core/`
 - the shared bundle root: the `.okf/` folder that holds the `shared (external)` path.
   It has the concepts for coworkers that span several repos of the org.
 

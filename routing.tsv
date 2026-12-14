@@ -1,15 +1,21 @@
 # Per-repo storage routing for the Knowledge Atlas bridge.
-# Columns: <repo-path>	<modes>	<shared-dir>	<note>
+# Columns: <repo-path>	<modes>	<shared-dir>	<note>	<private-dir>
 #   <repo-path> = repo path relative to the source root (KAT_SRC_ROOT, default ~/dev)
 # <modes> is a comma-separated list of the storage modes the repo supports.
 # <shared-dir> is optional and used only with 'shared': the repo's folder in the shared
 #   bundle, if coworkers name it differently from the repo's subpath below the org
 #   (for example after the remote repo name). Leave it empty to mirror the subpath.
+# <note> is optional free text, shown on the resolver's modes line.
+# <private-dir> is optional: the repo's folder in the kat overlay, relative to .okf/,
+#   for example research/my-project. Use it to group the overlay by kind of work
+#   rather than by repo path. Several repos can share one folder. Leave it empty to
+#   mirror the repo path. Fill the columns before it (empty is fine) to use it.
 #   repo    = concepts live in the repo's own .okf/ (shared with coworkers via the repo git)
 #   shared  = concepts live in a separate external git bundle, shared with coworkers but
 #             kept out of the org's code repos. The bundle root of each org is in
 #             shared.tsv. A repo's concepts mirror its subpath below the org.
-#   private = concepts live in the kat overlay .okf/<repo-path> (never shared)
+#   private = concepts live in the kat overlay .okf/<repo-path>, or .okf/<private-dir>
+#             when that column is set (never shared)
 #   ignore  = keep no knowledge for this repo
 # One mode  -> that mode is the default, no per-fact decision.
 # >1 mode   -> decide each fact by audience. Ask if unclear.
@@ -18,4 +24,5 @@
 # acme/webapp	private,shared
 # acme/mobile	private,shared	acme-mobile-app
 # acme/api	repo,private
+# acme/paper-analysis	private		analysis code for one paper	research/paper
 # oss/tool	repo

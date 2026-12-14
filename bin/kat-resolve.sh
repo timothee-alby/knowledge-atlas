@@ -2,6 +2,7 @@
 # kat-resolve: print the OKF bundles that apply to a directory, per storage mode.
 # Usage: kat-resolve.sh [dir]   (defaults to $PWD)
 # Env:   KAT_SRC_ROOT  the source root that holds <org>/<repo> folders (default: ~/dev)
+#        The hub is the repo this script is in, so KAT_HOME is not needed here.
 set -euo pipefail
 
 SRC_ROOT="${KAT_SRC_ROOT:-$HOME/dev}"
@@ -46,22 +47,24 @@ case "$route_root" in
   "$SRC_ROOT"/*)
     rel="${route_root#"$SRC_ROOT"/}"
 
-    # private overlay in kat
-    cand="$HUB/.okf/$rel"
-    [ -d "$cand" ] && priv_okf="$cand" || priv_okf="(none yet -> $cand)"
-
     # modes list from routing.tsv
     m=""
     shared_dir=""
+    priv_dir=""
     if [ -f "$HUB/routing.tsv" ]; then
       line="$(awk -F'\t' -v r="$rel" '!/^#/ && $1==r {print; exit}' "$HUB/routing.tsv" || true)"
       if [ -n "$line" ]; then
         m="$(printf '%s' "$line" | cut -f2)"
         shared_dir="$(printf '%s' "$line" | cut -f3)"
-        note="$(printf '%s' "$line" | cut -f4-)"
+        note="$(printf '%s' "$line" | cut -f4)"
+        priv_dir="$(printf '%s' "$line" | cut -f5)"
         [ -n "$note" ] && modes="$m  — $note" || modes="$m"
       fi
     fi
+
+    # private overlay in kat: the private-dir column if set, else mirror the repo path
+    cand="$HUB/.okf/${priv_dir:-$rel}"
+    [ -d "$cand" ] && priv_okf="$cand" || priv_okf="(none yet -> $cand)"
 
     # external shared bundle: org -> bundle root from shared.tsv
     case ",$m," in *,shared,*) has_shared=1 ;; *) has_shared=0 ;; esac
